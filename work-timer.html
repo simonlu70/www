@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>工作计时器</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: #0a0a0a;
+    color: #f5f4f0;
+    font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 24px;
+  }
+
+  .label {
+    font-size: 1.1rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: #888;
+  }
+
+  .timer {
+    font-size: clamp(3rem, 12vw, 9rem);
+    font-weight: 200;
+    letter-spacing: 0.05em;
+    color: #c9a84c;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .sub {
+    font-size: 1rem;
+    color: #555;
+    letter-spacing: 0.1em;
+  }
+</style>
+</head>
+<body>
+  <div class="label">今日已工作</div>
+  <div class="timer" id="timer">--:--:--</div>
+  <div class="sub" id="sub">从 09:00 开始计算</div>
+
+  <script>
+    function update() {
+      const now = new Date();
+      const start = new Date(now);
+      start.setHours(9, 0, 0, 0);
+
+      const diff = now - start;
+
+      if (diff < 0) {
+        document.getElementById('timer').textContent = '00:00:00';
+        document.getElementById('sub').textContent = '还没到上班时间';
+        return;
+      }
+
+      const totalSec = Math.floor(diff / 1000);
+      const h = Math.floor(totalSec / 3600);
+      const m = Math.floor((totalSec % 3600) / 60);
+      const s = totalSec % 60;
+
+      const pad = n => String(n).padStart(2, '0');
+      document.getElementById('timer').textContent = `${pad(h)}:${pad(m)}:${pad(s)}`;
+      document.getElementById('sub').textContent = `从 09:00 开始 · 现在 ${pad(now.getHours())}:${pad(now.getMinutes())}`;
+    }
+
+    update();
+    setInterval(update, 1000);
+  </script>
+</body>
+</html>
